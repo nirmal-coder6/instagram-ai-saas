@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python -c \"import backend.config; import backend.database; import backend.models.models; import backend.schemas.schemas; print\\('All imports successful!'\\)\")",
+      "Bash(python -c \"from backend.main import app; print\\('FastAPI app imported successfully!'\\); print\\(f'Routes: {len\\(app.routes\\)}'\\)\")",
+      "Bash(python -c \"from backend.main import app; print\\(f'App loaded: {len\\(app.routes\\)} routes'\\)\")",
+      "Bash(.\\\\venv\\\\Scripts\\\\pip.exe install *)",
+      "Bash(\"C:\\\\Users\\\\Nirmal\\\\Desktop\\\\Bots\\\\Instagram\\\\venv\\\\Scripts\\\\pip.exe\" install *)",
+      "Bash(\"C:\\\\Users\\\\Nirmal\\\\Desktop\\\\Bots\\\\Instagram\\\\venv\\\\Scripts\\\\python.exe\" -c \"from backend.main import app; print\\(f'Success! {len\\(app.routes\\)} routes loaded'\\)\")",
+      "Bash(docker run *)",
+      "Bash(C:/Users/Nirmal/Desktop/Bots/Instagram/venv/Scripts/python.exe -c \"from backend.main import app; print\\('OK'\\)\")",
+      "Bash(curl *)",
+      "Bash(\"C:\\\\Users\\\\Nirmal\\\\Desktop\\\\Bots\\\\Instagram\\\\venv\\\\Scripts\\\\python.exe\" -c \"from backend.config import settings; print\\(f'DB URL: {settings.database_url}'\\)\")",
+      "Bash(\"C:\\\\Users\\\\Nirmal\\\\Desktop\\\\Bots\\\\Instagram\\\\venv\\\\Scripts\\\\pip.exe\" list *)",
+      "Bash(C:\\\\Users\\\\Nirmal\\\\Desktop\\\\Bots\\\\Instagram\\\\venv\\\\Scripts\\\\python.exe *)",
+      "Bash(netstat -ano)",
+      "Bash(findstr \":5432\")",
+      "Bash(tasklist /FI \"PID eq 6744\")",
+      "Bash(psql *)"
+    ]
+  }
+}
