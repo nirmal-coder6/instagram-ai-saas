@@ -1,7 +1,7 @@
 """Instagram Webhook handlers."""
 import json
 from datetime import datetime
-from fastapi import APIRouter, Request, Header, HTTPException, BackgroundTasks
+from fastapi import APIRouter, Request, Header, HTTPException, BackgroundTasks, Query, Response
 from typing import Optional
 
 from backend.config import settings
@@ -24,16 +24,20 @@ def verify_signature(payload: str, signature: Optional[str]) -> bool:
 
 @router.get("/instagram")
 async def instagram_webhook_verify(
-    hub_mode: str,
-    hub_verify_token: str,
-    hub_challenge: str
+    hub_mode: str = Query(..., alias="hub.mode"),
+    hub_verify_token: str = Query(..., alias="hub.verify_token"),
+    hub_challenge: str = Query(..., alias="hub.challenge"),
+    response: Response = None
 ):
     """Verify Instagram webhook subscription."""
+    from fastapi import Response as FastResponse
+
     if instagram_service.verify_webhook_mode(hub_mode, hub_verify_token):
         logger.info(f"Webhook verified with challenge: {hub_challenge}")
-        return hub_challenge
+        return Response(content=hub_challenge, media_type="text/plain")
 
-    raise HTTPException(status_code=403, detail="Invalid verification token")
+    logger.warning(f"Webhook verification failed: mode={hub_mode}, token={hub_verify_token[:10]}...")
+    return Response(content="Verification failed", status_code=403)
 
 
 @router.post("/instagram")
